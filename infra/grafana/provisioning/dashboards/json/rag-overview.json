@@ -1,0 +1,10 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [],
+  "schemaVersion": 39,
+  "tags": ["rag", "stage-0"],
+  "title": "RAG Sample Overview",
+  "uid": "rag-sample-overview",
+  "version": 1
+}
