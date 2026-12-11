@@ -26,6 +26,7 @@ services:
       retries: 10
 
   qdrant:
+    # Keep this pin compatible with the persisted local collection format.
     image: qdrant/qdrant:v1.12.5
     ports:
       - "6333:6333"

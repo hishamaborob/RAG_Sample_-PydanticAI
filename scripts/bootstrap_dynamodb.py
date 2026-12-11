@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import os
+import time
 
 import boto3
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
 
 ENDPOINT_URL = os.getenv("DYNAMODB_ENDPOINT_URL", "http://localhost:8000")
 REGION = os.getenv("AWS_REGION", "us-east-1")
@@ -40,7 +41,14 @@ def main() -> None:
         aws_access_key_id="local",
         aws_secret_access_key="local",
     )
-    existing = set(dynamodb.list_tables()["TableNames"])
+    for attempt in range(20):
+        try:
+            existing = set(dynamodb.list_tables()["TableNames"])
+            break
+        except BotoCoreError:
+            if attempt == 19:
+                raise
+            time.sleep(1)
     for name, partition_key, sort_key in TABLES:
         if name in existing:
             print(f"exists: {name}")
